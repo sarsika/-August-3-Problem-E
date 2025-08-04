@@ -1,0 +1,62 @@
+(E) Problem Equal Gifts
+You have n gifts, each gift containing a certain number of candies and oranges. 
+You want to give all the gifts to children, but to avoid offending anyone, all gifts must contain the same number of candies and the same number of oranges.
+In one move, you can choose any gift and eat exactly one candy or exactly one orange from it. Your task is to find the minimum number of moves required to make all gifts equal.
+Input
+The first line contains an integer t (1 ≤ t ≤ 1000) — the number of test cases.
+For each test case:
+The first line contains an integer n (1 ≤ n ≤ 50) — the number of gifts.
+The second line contains n integers a1, a2, …, an (1 ≤ ai ≤ 100) — the number of candies in each gift.
+The third line contains n integers b1, b2, …, bn (1 ≤ bi ≤ 100) — the number of oranges in each gift.
+Output
+For each test case, print a single integer — the minimum number of moves required to make all gifts equal.
+Example
+Input
+1
+3
+3 3 6
+2 2 3
+Output
+3
+Explanation
+We can choose the third gift and eat one candy and one orange to get a = [3, 3, 5] and b = [2, 2, 2].
+Then eat one candy from the third gift to get a = [3, 3, 4].
+Finally, eat one more candy from the third gift to get a = [3, 3, 3] and b = [2, 2, 2].
+Total moves = 3.
+
+// Solution in java
+
+import java.util.*;
+public class Main {
+       public static void main(String[] args) {
+               Scanner sc = new Scanner(System.in);
+               int t = sc.nextInt();
+               while(t-->0) {
+                    int n =sc.nextInt();
+                    long[] a = new long[n];
+                    long[] b = new long[n];
+                    for(int i=0; i<n; i++) {
+                          a[i] = sc.nextInt();
+                    }
+                    for(int i=0; i<n; i++) {
+                         b[i] = sc.nextInt();
+                     }
+                     long minA = a[0], minB = b[0];
+                     for(int i=1; i<n; i++) {
+                           if(a[i] < minA) {
+                             minA = a[i];
+                           }
+                           if(b[i] < minB) {
+                              minB= b[i];
+                           }
+                     }
+                     long total = 0;
+                     for(int i=0; i<n; i++) {
+                          long diffA = a[i] - minA;
+                          long diffB = b[i] - minB;
+                          total += Math.max(diffA, diffB);
+                     }
+                     System.out.println(total);
+              }
+       }
+}
